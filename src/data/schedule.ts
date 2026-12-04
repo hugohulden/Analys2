@@ -50,7 +50,7 @@ export const MOMENTS: Moment[] = [
     g: [], higher: [], demoG: ['15.2', '15.5a', '15.8c', '15.11'], demoHigher: ['15.6', '15.8b', '15.15'] },
   { id: 'F11', kind: 'F', date: '2026-11-25', title: 'DE ordning 1: separabla', sections: '15.1 forts.', areas: ['de1-separabel'],
     g: ['15.19-15.23'], higher: [] },
-  { id: 'F12', kind: 'F', date: '2026-11-26', title: 'DE ordn. 1: tillämpningar; komplexa tal, kvot, division', sections: '15.1 forts., 6.1–6.2', areas: ['de1-tillampning', 'komplexa-rakna'],
+  { id: 'F12', kind: 'F', date: '2026-11-26', title: 'DE ordn. 1: tillämpningar; komplexa tal, kvot, division', sections: '15.1 forts., 6.1–6.2', areas: ['de1-tillampning', 'komplexa-rakna', 'komplexa-geometri'],
     g: ['15.10', '15.11', '15.12', '15.16', '15.63', '15.71', '6.1-6.14'], higher: ['15.13-15.15', '15.17', '15.27', '6.15-6.17'] },
   { id: 'Ö8', kind: 'Ö', date: '2026-11-30', title: 'Separabla + tillämpningar, komplexa intro', sections: '–', areas: ['de1-separabel', 'de1-tillampning', 'komplexa-rakna'],
     g: [], higher: [], demoG: ['15.19a', '15.21d', '6.4c,f', '6.6', '6.8a', '6.12d'], demoHigher: ['15.22b', '15.17', '15.27', '6.8b', '6.12g', '6.17'] },

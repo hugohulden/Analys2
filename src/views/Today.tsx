@@ -47,6 +47,17 @@ export function TodayView() {
         <Countdown label="tentan" date={s.examDate} confirmed={s.examConfirmed} />
       </div>
 
+      {diffDays(today, s.dugga2Date) >= 0 && diffDays(today, s.dugga2Date) <= 14 && (
+        <a className="d2-banner" href="#/dugga2">
+          <span className="d2-banner-icon" aria-hidden>🎯</span>
+          <span>
+            <strong>Dugga 2 om {diffDays(today, s.dugga2Date)} dagar</strong>
+            <span className="d2-banner-sub">F10–F13: bokuppgifter, tentauppgifter och mini-dugga på ett ställe</span>
+          </span>
+          <span aria-hidden>›</span>
+        </a>
+      )}
+
       <div className="day-nav">
         <button className="icon-btn" onClick={() => setDay(addDays(date, -1))} aria-label="Föregående dag">‹</button>
         <div className="day-nav-title">

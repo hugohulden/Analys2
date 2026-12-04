@@ -10,9 +10,11 @@ import { StatsView } from './views/Stats'
 import { StrategyView, AreasView, MoreView } from './views/Info'
 import { SettingsView } from './views/Settings'
 import { LectureView } from './views/Lecture'
+import { Dugga2View } from './views/Dugga2'
 
 const NAV = [
   { id: 'idag', label: 'Idag', icon: '☀️' },
+  { id: 'dugga2', label: 'Dugga 2', icon: '🎯' },
   { id: 'kursplan', label: 'Kursplan', icon: '📅' },
   { id: 'uppgifter', label: 'Tentor', icon: '📝' },
   { id: 'kort', label: 'Kort', icon: '🃏' },
@@ -49,6 +51,7 @@ export default function App() {
     case 'omraden': view = <AreasView id={route.path[1]} />; break
     case 'installningar': view = <SettingsView />; break
     case 'mer': view = <MoreView />; break
+    case 'dugga2': view = <Dugga2View />; break
     case 'forelasning': view = <LectureView id={route.path[1]} />; break
     default: view = <TodayView />
   }

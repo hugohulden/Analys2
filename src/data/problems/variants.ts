@@ -53,6 +53,47 @@ export const VARIANT_PROBLEMS: Problem[] = [
     answer: r`$5$`,
     checks: ["eq('(1+2*I)*(3-I)/(1+I)', '5')"],
   },
+  {
+    id: 'v1-e', source: 'variant', number: '1e', slot: 1, areas: ['komplexa-rakna'], points: 2,
+    statement: r`(Dugga-stil, F13) Skriv $z = -\sqrt3 + i$ på polär form $re^{i\theta}$ med $\theta \in\, ]-\pi, \pi]$. Skriv sedan $w = 4e^{-i\pi/4}$ på rektangulär form.`,
+    hint: r`Skissa först: $z$ ligger i andra kvadranten. Bryt ut $|z|$.`,
+    method: r`**Polär form (F13):** skissa, $r=|z|$, bryt ut $r$, läs av $\theta$ på enhetscirkeln. Tillbaka: $re^{i\theta}=r(\cos\theta+i\sin\theta)$.`,
+    steps: [
+      r`Skiss: realdel negativ, imaginärdel positiv, alltså andra kvadranten.`,
+      r`$r = |z| = \sqrt{3 + 1} = 2$. Bryt ut: $z = 2\left(-\frac{\sqrt3}{2} + \frac12 i\right)$.`,
+      r`$\cos\theta = -\frac{\sqrt3}{2}$ och $\sin\theta = \frac12$ i andra kvadranten ger $\theta = \frac{5\pi}{6}$. Alltså $z = 2e^{i5\pi/6}$.`,
+      r`$w = 4\left(\cos\left(-\frac\pi4\right) + i\sin\left(-\frac\pi4\right)\right) = 4\left(\frac{\sqrt2}{2} - \frac{\sqrt2}{2}i\right) = 2\sqrt2 - 2\sqrt2\,i$.`,
+    ],
+    answer: r`$z = 2e^{i5\pi/6}$, $w = 2\sqrt2 - 2\sqrt2\,i$`,
+    checks: ["eq('2*exp(5*I*pi/6)', '-sqrt(3)+I')", "eq('4*exp(-I*pi/4)', '2*sqrt(2)-2*sqrt(2)*I')"],
+  },
+  {
+    id: 'v1-f', source: 'variant', number: '1f', slot: 1, areas: ['komplexa-rakna'], points: 2,
+    statement: r`(Dugga-stil, F13) Beräkna $\dfrac{(1+i)^{10}}{(\sqrt3+i)^{6}}$ med de Moivres formel. Svara på formen $a+bi$.`,
+    hint: r`Skriv båda talen på polär form först: $1+i = \sqrt2\,e^{i\pi/4}$ och $\sqrt3+i = 2e^{i\pi/6}$.`,
+    method: r`**de Moivre (F13):** $(re^{i\theta})^n = r^ne^{in\theta}$. Vid division divideras beloppen och argumenten subtraheras.`,
+    steps: [
+      r`$1+i = \sqrt2\,e^{i\pi/4}$ (första kvadranten, $r=\sqrt2$). $\sqrt3+i = 2e^{i\pi/6}$ ($r=2$, $\cos\theta=\frac{\sqrt3}2$, $\sin\theta=\frac12$).`,
+      r`$(1+i)^{10} = (\sqrt2)^{10}e^{i10\pi/4} = 32e^{i5\pi/2} = 32e^{i\pi/2}$ (dra bort ett helt varv $2\pi$).`,
+      r`$(\sqrt3+i)^6 = 2^6e^{i6\pi/6} = 64e^{i\pi}$.`,
+      r`Kvoten: $\frac{32}{64}e^{i(\pi/2 - \pi)} = \frac12e^{-i\pi/2} = \frac12(0 - i) = -\frac i2$.`,
+    ],
+    answer: r`$-\dfrac{i}{2}$`,
+    checks: ["eq('(1+I)**10/(sqrt(3)+I)**6', '-I/2')"],
+  },
+  {
+    id: 'v1-g', source: 'variant', number: '1g', slot: 1, areas: ['komplexa-rakna'], points: 2,
+    statement: r`(Dugga-stil, F13) Använd Eulers formler för att skriva $\cos^3\theta$ som en summa av $\cos 3\theta$ och $\cos\theta$.`,
+    hint: r`$\cos\theta = \frac{e^{i\theta}+e^{-i\theta}}{2}$. Kubera och multiplicera ut med binomialsatsen.`,
+    method: r`**Eulers formler (F13):** sätt in, multiplicera ut ($e^{ia}e^{ib}=e^{i(a+b)}$), para ihop termerna till cosinus igen.`,
+    steps: [
+      r`$\cos^3\theta = \left(\frac{e^{i\theta}+e^{-i\theta}}{2}\right)^3 = \frac18\left(e^{3i\theta} + 3e^{i\theta} + 3e^{-i\theta} + e^{-3i\theta}\right)$.`,
+      r`Para ihop: $e^{3i\theta}+e^{-3i\theta} = 2\cos3\theta$ och $3(e^{i\theta}+e^{-i\theta}) = 6\cos\theta$.`,
+      r`$\cos^3\theta = \frac18(2\cos3\theta + 6\cos\theta) = \frac14\cos3\theta + \frac34\cos\theta$.`,
+    ],
+    answer: r`$\cos^3\theta = \frac14\cos3\theta + \frac34\cos\theta$`,
+    checks: ["eq('cos(x)**3', 'cos(3*x)/4+3*cos(x)/4')"],
+  },
   // ---------- Plats 2: komplexa ekvationer ----------
   {
     id: 'v2-a', source: 'variant', number: '2a', slot: 2, areas: ['komplexa-ekvationer', 'komplexa-geometri'], points: 5,

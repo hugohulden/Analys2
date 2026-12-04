@@ -9,8 +9,9 @@ Allt är på svenska och fungerar helt offline efter första besöket. Det finns
 | Vy | Innehåll |
 |---|---|
 | **Idag** | Nedräkning och dagens pass. Varje pass **börjar med föreläsningen**: gå igenom appens sammanfattning av föreläsningen (anteckningar, lärarens exempel, kontrollfrågor) och bocka av. Missade föreläsningar kommer först (en per föreläsningsdag, upp till tre på dagar utan ny föreläsning). Sedan ikapp, dagens G-övningar, tentauppgift och repetition. "Mindre tid" ger en kortversion. |
+| **Dugga 2** | Allt inför Dugga 2 på ett ställe, med **F10–F13** som läraren angett: nedräkning, takt (uppgifter per dag), bokuppgifterna per föreläsning med G först och högre nivå infällt (de som visades på Ö-passen är märkta), 29 tenta- och variantuppgifter i duggastil, mini-dugga på tid, "Måste kunna" och snabbquiz. |
 | **Kursplan** | Hela schemat vecka för vecka. Varje övning (även uppdelade intervall och deluppgifter) har ✅/🟡/❌. 🟡 och ❌ hamnar i repetitionen och listas under "Fråga på Ö-passet". Progress visas per vecka och per område. |
-| **Tentor** | 104 uppgifter: 3 tentor, 5 duggor och 36 egna varianter. Uppgifterna avslöjas stegvis (ledtråd → metod → lösning → svar), och du rättar dig själv efter varje försök. Det går att filtrera på område, källa, poäng och status. |
+| **Tentor** | 107 uppgifter: 3 tentor, 5 duggor och 39 egna varianter. Uppgifterna avslöjas stegvis (ledtråd → metod → lösning → svar), och du rättar dig själv efter varje försök. Det går att filtrera på område, källa, poäng och status. |
 | **Simulering** | Riktig tenta (4 h med timer), mixtenta (en uppgift per tentaplats), mini-dugga (3 × 2 p, 1 h), självrättning, betyg och historik med trend. |
 | **Kort** | Leitner-repetition, "Måste kunna utantill", ja/nej-fällor, metodkort, formelbladet och metodväljaren "Vad gör jag nu?". |
 | **Mer** | Statistik (behärskning, förväntade tentapoäng, vad som ger flest poäng per timme, duggabonus), strategi, teori per område och inställningar (målbetyg, datum, lediga dagar, studietid, export/import). |
@@ -35,7 +36,7 @@ Varje uppgift har en lista `checks` med anrop som kontrollerar svaret med **symp
 
 ```bash
 pip install sympy
-npm run verify     # 500 uppgifter/deluppgifter, 570 kontroller
+npm run verify     # 509 uppgifter/deluppgifter, 580 kontroller
 ```
 
 ## Deploya till GitHub Pages
@@ -80,7 +81,7 @@ src/views/           Vyerna
 ## Antaganden
 
 - Dugga 2 antas vara **tis 8/12** och tentan **tis 12/1 2027**. Appen visar en varning tills du har bekräftat datumen i Inställningar.
-- Dugga 2:s innehåll är okänt. Förvalt är F10–F15 (DE ordning 1 och komplexa tal), och det går att ändra i Inställningar.
+- Dugga 2 täcker F10–F13 (DE ordning 1 och komplexa tal t.o.m. polär form), enligt läraren. Datumet 8 december är antaget och kan ändras i Inställningar.
 - Bonus: minst 4 av 6 p på en dugga ger 1 bonuspoäng. Det står på Dugga 1B.
 - Varje bokuppgift kopplas till ett område utifrån kapitel och uppgiftsnummer. Det är en uppskattning, eftersom boken inte finns i repot (se `exerciseArea` i `src/data/exercises.ts`).
 - Under v. 46–51 innehåller passen bara G-nivå. Högre nivå tas med från 21/12 (ändras i Inställningar), och bara med målbetyg 4/5.

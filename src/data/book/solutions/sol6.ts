@@ -5,12 +5,228 @@ const KONJ = r`**Metod (F12): konjugat och belopp.** $\overline{a+bi}=a-bi$ (spe
 const DIV = r`**Metod (F12): division – förläng med nämnarens konjugat.** Då blir nämnaren $(c+di)(c-di)=c^2+d^2$, ett reellt tal, och man kan dela upp i real- och imaginärdel.`
 const BELOPP = r`**Metod (F12): räkneregler för belopp.** $|zw|=|z||w|$, $\left|\frac zw\right|=\frac{|z|}{|w|}$ och $|z^n|=|z|^n$. Räkna ut beloppen av varje faktor i stället för att först räkna ut talet.`
 const OMR = r`**Metod (F12): områden i talplanet.** $|z-w|$ är avståndet mellan $z$ och $w$. $|z-z_0|=r$ är cirkeln med medelpunkt $z_0$ och radie $r$, $\le$ ger cirkelskivan och $<$ eller $>$ streckad rand. Villkor på $\operatorname{Re}z$ och $\operatorname{Im}z$ ger linjer och halvplan. Vid osäkerhet: sätt $z=x+iy$.`
+const R2P = r`**Metod (F13): rektangulär → polär form.** 1. Skissa (vilken kvadrant?). 2. Bestäm $r=|z|$. 3. Bryt ut $|z|$ så att parentesen blir en punkt på enhetscirkeln. 4. Hitta $\theta$ med $\cos\theta=\frac ar$ och $\sin\theta=\frac br$. Svar: $z=re^{i\theta}$.`
+const P2R = r`**Metod (F13): polär → rektangulär form.** $z=re^{i\theta}=r(\cos\theta+i\sin\theta)$, alltså $a=r\cos\theta$ och $b=r\sin\theta$. Använd enhetscirkeln för de exakta värdena.`
+const MULT = r`**Metod (F13): multiplikation och division i polär form.** $\arg(z_1z_2)=\arg z_1+\arg z_2$, $\arg\frac{z_1}{z_2}=\arg z_1-\arg z_2$ och $\arg z^n=n\arg z$. Bestäm varje faktors argument med en skiss och addera/subtrahera.`
+const DEM = r`**Metod (F13): de Moivres formel.** Skriv talet på polär form, höj upp: $(re^{i\theta})^n=r^ne^{in\theta}$, dra bort hela varv ($2\pi k$) och gå tillbaka till rektangulär form.`
+const EUL = r`**Metod (F13): Eulers formler.** $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$, $\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}$. Sätt in, multiplicera ut ($e^{ia}e^{ib}=e^{i(a+b)}$) och para ihop termerna till cos eller sin igen.`
+const VRID = r`**Metod (F13): vridning = multiplikation.** Vid multiplikation adderas argumenten och beloppen multipliceras. Att vrida vinkeln $\theta$ utan att ändra längden är alltså att multiplicera med $e^{i\theta}$ (som har belopp 1).`
+const EXP = r`**Metod (F13): $e^{x+iy}=e^x\cdot e^{iy}=e^x(\cos y+i\sin y)$.** $e^x$ blir beloppet och $y$ argumentet.`
 const POL = r`**Metod (bok §6.3–6.4): polär form.** $z=r(\cos\theta+i\sin\theta)=re^{i\theta}$ med $r=|z|$ och $\theta=\arg z$ (rita figur för att få rätt kvadrant). Vid multiplikation multipliceras beloppen och argumenten adderas; vid division subtraheras de (de Moivre).`
 const BIN = r`**Metod (bok §6.5): komplexa ekvationer.** $z^n=w$: skriv båda leden på polär form och jämför belopp och argument ($+2\pi k$). $z^2=a+bi$: sätt $z=x+iy$, jämför real- och imaginärdel och använd $|z|^2=|w|$. Andragradsekvationer: kvadratkomplettera.`
 const POLY = r`**Metod (bok §6.6): polynom.** Faktorsatsen: $p(a)=0\iff(z-a)$ är en faktor. Reella koefficienter ⇒ icke-reella rötter kommer i konjugerade par. Hitta en faktor och polynomdividera.`
 
-/** Lösningsförslag kapitel 6. 6.1–6.17 följer F12, resten boken (§6.3–6.6). */
+/** Lösningsförslag kapitel 6. 6.1–6.17 följer F12, polär form F13, resten boken (§6.3–6.6). */
 export const SOL6: Record<string, string> = {
+  '6.18a': r`${P2R}
+
+$$\sqrt2\left(\cos\frac\pi4+i\sin\frac\pi4\right)=\sqrt2\left(\frac1{\sqrt2}+\frac1{\sqrt2}i\right)=1+i.$$`,
+  '6.18b': r`${P2R}
+
+$1\cdot(\cos\pi+i\sin\pi)=-1+0i=-1$. (Pilen pekar rakt åt vänster.)`,
+  '6.18c': r`${P2R}
+
+**Dra bort hela varv:** $\frac{9\pi}4=\frac\pi4+2\pi$ pekar åt samma håll som $\frac\pi4$ (argumentet är inte entydigt). Alltså samma tal som i a): $1+i$.`,
+  '6.18d': r`${P2R}
+
+$\cos\frac\pi2+i\sin\frac\pi2=0+1\cdot i=i$.`,
+  '6.18e': r`${P2R}
+
+$2\pi$ är ett helt varv, så $\cos2\pi+i\sin2\pi=1$.`,
+  '6.18f': r`${P2R}
+
+$$\frac1{\sqrt2}\left(\cos\left(-\frac\pi4\right)+i\sin\left(-\frac\pi4\right)\right)=\frac1{\sqrt2}\left(\frac1{\sqrt2}-\frac1{\sqrt2}i\right)=\frac12-\frac12i.$$`,
+  '6.18g': r`${P2R}
+
+$-100\pi=-50\cdot2\pi$ är ett helt antal varv, så pilen pekar längs positiva $x$-axeln: $z=1$.`,
+  '6.19a': r`${R2P}
+
+**1. Skissa:** punkten $(1,0)$ på positiva reella axeln. **2.** $r=1$. **4.** $\theta=0$.
+
+**Svar:** $|z|=1$, $\arg z=0$, $1=e^{i\cdot0}$.`,
+  '6.19b': r`${R2P}
+
+**1. Skissa:** $-13$ ligger på negativa reella axeln. **2.** $r=13$. **3.** $-13=13(-1+0i)$. **4.** $\cos\theta=-1$, $\sin\theta=0\Rightarrow\theta=\pi$.
+
+**Svar:** $|z|=13$, $\arg z=\pi$, $-13=13e^{i\pi}$.`,
+  '6.19c': r`${R2P}
+
+**1. Skissa:** $i$ ligger på positiva imaginära axeln. **2.** $r=1$. **4.** $\cos\theta=0$, $\sin\theta=1\Rightarrow\theta=\frac\pi2$.
+
+**Svar:** $i=e^{i\pi/2}$.`,
+  '6.19d': r`${R2P}
+
+**1. Skissa:** $(-1,1)$ i **andra kvadranten**.
+
+**2.** $r=\sqrt{(-1)^2+1^2}=\sqrt2$.
+
+**3. Bryt ut:** $-1+i=\sqrt2\left(-\frac1{\sqrt2}+\frac1{\sqrt2}i\right)$.
+
+**4.** $\cos\theta=-\frac1{\sqrt2}$, $\sin\theta=\frac1{\sqrt2}$. Referensvinkeln är $\frac\pi4$, och i andra kvadranten blir $\theta=\pi-\frac\pi4=\frac{3\pi}4$ (som i F13).
+
+**Svar:** $-1+i=\sqrt2e^{i3\pi/4}$.`,
+  '6.19e': r`${R2P}
+
+**1. Skissa:** $-1+i\sqrt3$, alltså $(-1,\sqrt3)$, i **andra kvadranten**.
+
+**2.** $r=\sqrt{1+3}=2$.
+
+**3. Bryt ut:** $-1+i\sqrt3=2\left(-\frac12+\frac{\sqrt3}2i\right)$.
+
+**4.** $\cos\theta=-\frac12$, $\sin\theta=\frac{\sqrt3}2$. Referensvinkeln är $\frac\pi3$, så $\theta=\pi-\frac\pi3=\frac{2\pi}3$.
+
+**Svar:** $|z|=2$, $\arg z=\frac{2\pi}3$, $z=2e^{i2\pi/3}$.`,
+  '6.19f': r`${R2P}
+
+**1. Skissa:** $(\sqrt3,3)$ i första kvadranten.
+
+**2.** $r=\sqrt{3+9}=\sqrt{12}=2\sqrt3$.
+
+**3. Bryt ut:** $\sqrt3+3i=2\sqrt3\left(\frac{\sqrt3}{2\sqrt3}+\frac{3}{2\sqrt3}i\right)=2\sqrt3\left(\frac12+\frac{\sqrt3}2i\right)$.
+
+**4.** $\cos\theta=\frac12$, $\sin\theta=\frac{\sqrt3}2\Rightarrow\theta=\frac\pi3$.
+
+**Svar:** $z=2\sqrt3\,e^{i\pi/3}$.`,
+  '6.20': r`**Metod (F13): räkneregel (1), $|e^{i\theta}|=1$.**
+
+$$|\cos\theta+i\sin\theta|=\sqrt{\cos^2\theta+\sin^2\theta}=\sqrt1=1$$
+för **alla** reella $\theta$ (trigonometriska ettan). Svaret är alltså 1 i a), b) och c) – talen ligger på enhetscirkeln.`,
+  '6.21': r`**Metod (F13): $e^{i\theta}=\cos\theta+i\sin\theta$.**
+
+Per definition är $e^{i\theta}=\cos\theta+i\sin\theta$, så enligt 6.20 (räkneregel 1) är $|e^{i\theta}|=1$ för alla reella $\theta$. Svaret är 1 i a), b) och c).`,
+  '6.22a': r`${MULT}
+
+$\arg(zw)=\arg z+\arg w=\frac\pi3+\frac\pi4=\frac{4\pi+3\pi}{12}=\frac{7\pi}{12}$.`,
+  '6.22b': r`${MULT}
+
+$\arg\frac zw=\arg z-\arg w=\frac\pi3-\frac\pi4=\frac{\pi}{12}$.`,
+  '6.22c': r`${MULT}
+
+**Nej.** Räknereglerna för argument gäller bara produkter och kvoter. Vid addition beror pilens riktning även på pilarnas **längder** (rita två pilar och lägg ihop dem), och de vet vi inget om.`,
+  '6.23': r`**Metod (F13): de Moivres formel.** $z=re^{i\pi/3}$ ger $z^{2000}=r^{2000}e^{i\cdot2000\pi/3}$, alltså $\arg z^{2000}=\frac{2000\pi}3$.
+
+**Dra bort hela varv:** $\frac{2000}3=666+\frac23$, så $\frac{2000\pi}3=666\pi+\frac{2\pi}3=333\cdot2\pi+\frac{2\pi}3$.
+
+**Svar:** $\frac{2\pi}3$.`,
+  '6.24': r`${MULT}
+
+**Täljaren:** $1+i\sqrt3=2e^{i\pi/3}$ (F13:s exempel), så $\arg=\frac\pi3$.
+
+**Nämnaren:** skissa $2-2i$ – **fjärde kvadranten**. $r=\sqrt{4+4}=2\sqrt2$, $2-2i=2\sqrt2\left(\frac1{\sqrt2}-\frac1{\sqrt2}i\right)$, så $\theta=-\frac\pi4$. Med de Moivre är $\arg(2-2i)^3=3\cdot\left(-\frac\pi4\right)=-\frac{3\pi}4$.
+
+**Kvot – argumenten subtraheras:**
+$$\arg z=\frac\pi3-\left(-\frac{3\pi}4\right)=\frac{4\pi+9\pi}{12}=\frac{13\pi}{12}.$$
+I intervallet $]-\pi,\pi]$: $\frac{13\pi}{12}-2\pi=-\frac{11\pi}{12}$. (Båda är rätt – argumentet är inte entydigt.)`,
+  '6.25': r`${MULT}
+
+**Bestäm varje faktors argument (skissa!):**
+- $2+2i$: första kvadranten, $\cos\theta=\sin\theta=\frac1{\sqrt2}$, $\arg=\frac\pi4$.
+- $1+i\sqrt3$: $\arg=\frac\pi3$.
+- $3i$: positiva imaginära axeln, $\arg=\frac\pi2$.
+- $\sqrt{12}-2i=2\sqrt3-2i$: fjärde kvadranten, $r=\sqrt{12+4}=4$, $4\left(\frac{\sqrt3}2-\frac12i\right)$, $\arg=-\frac\pi6$.
+
+**Täljarens argument adderas, nämnarens subtraheras:**
+$$\frac\pi4+\frac\pi3-\frac\pi2-\left(-\frac\pi6\right)=\frac{3\pi+4\pi-6\pi+2\pi}{12}=\frac{3\pi}{12}=\frac\pi4.$$`,
+  '6.27': r`${DEM}
+
+**Polär form:** $r=\sqrt{\frac14+\frac34}=1$, $\cos\theta=\frac12$, $\sin\theta=\frac{\sqrt3}2\Rightarrow\theta=\frac\pi3$. Alltså $\frac12+\frac{\sqrt3}2i=e^{i\pi/3}$.
+
+**Höj upp:** $\left(e^{i\pi/3}\right)^{100}=e^{i\,100\pi/3}$.
+
+**Dra bort hela varv:** $\frac{100\pi}3=33\pi+\frac\pi3=32\pi+\frac{4\pi}3=16\cdot2\pi+\frac{4\pi}3$.
+
+**Tillbaka till rektangulär form:** $\cos\frac{4\pi}3+i\sin\frac{4\pi}3=-\frac12-\frac{\sqrt3}2i$.`,
+  '6.28': r`${DEM}
+
+**Två sätt att räkna $(\cos\theta+i\sin\theta)^4$:**
+
+**de Moivre:** $(e^{i\theta})^4=e^{i4\theta}=\cos4\theta+i\sin4\theta$.
+
+**Multiplicera ut** (binomialsatsen, $c=\cos\theta$, $s=\sin\theta$, $i^2=-1$, $i^3=-i$, $i^4=1$):
+$$(c+is)^4=c^4+4c^3(is)+6c^2(is)^2+4c(is)^3+(is)^4=(c^4-6c^2s^2+s^4)+i(4c^3s-4cs^3).$$
+**Likhet – jämför real- och imaginärdelar (F12):**
+$$\cos4\theta=\cos^4\theta-6\cos^2\theta\sin^2\theta+\sin^4\theta,\qquad\sin4\theta=4\cos^3\theta\sin\theta-4\cos\theta\sin^3\theta.$$`,
+  '6.29': r`${EUL}
+
+**Sätt in Eulers formler:**
+$$\cos\alpha\sin\beta=\frac{e^{i\alpha}+e^{-i\alpha}}2\cdot\frac{e^{i\beta}-e^{-i\beta}}{2i}=\frac{e^{i(\alpha+\beta)}-e^{i(\alpha-\beta)}+e^{-i(\alpha-\beta)}-e^{-i(\alpha+\beta)}}{4i}.$$
+**Para ihop så att Euler för sin dyker upp:**
+$$=\frac12\cdot\frac{e^{i(\alpha+\beta)}-e^{-i(\alpha+\beta)}}{2i}-\frac12\cdot\frac{e^{i(\alpha-\beta)}-e^{-i(\alpha-\beta)}}{2i}=\frac12\big(\sin(\alpha+\beta)-\sin(\alpha-\beta)\big).$$`,
+  '6.30': r`${EUL}
+
+**Som $\sin^2\theta$ i F13, men upphöjt till 4.** $(2i)^4=16$, och med binomialsatsen ($e^{i\theta}e^{-i\theta}=1$):
+$$\sin^4\theta=\frac{\left(e^{i\theta}-e^{-i\theta}\right)^4}{16}=\frac{e^{4i\theta}-4e^{2i\theta}+6-4e^{-2i\theta}+e^{-4i\theta}}{16}.$$
+**Para ihop till cosinus (Euler baklänges):** $e^{4i\theta}+e^{-4i\theta}=2\cos4\theta$ och $e^{2i\theta}+e^{-2i\theta}=2\cos2\theta$:
+$$\sin^4\theta=\frac{2\cos4\theta-8\cos2\theta+6}{16}=\frac38-\frac12\cos2\theta+\frac18\cos4\theta.$$
+($\cos\theta$ och $\cos3\theta$ får koefficienten 0.)`,
+  '6.31a': r`${VRID}
+
+Vridning $\frac\pi2$ = multiplikation med $e^{i\pi/2}=i$: $i\cdot1=i$.`,
+  '6.31b': r`${VRID}
+
+$i(-3+2i)=-3i+2i^2=-2-3i$.
+
+**Kontroll:** $|-2-3i|=\sqrt{13}=|-3+2i|$ ✓ (längden ändras inte).`,
+  '6.34a': r`${EXP}
+
+$e^0=1$.`,
+  '6.34b': r`${EXP}
+
+$e^{i\pi/2}=\cos\frac\pi2+i\sin\frac\pi2=i$.`,
+  '6.34c': r`${EXP}
+
+**Dela upp:** $e^{\frac12\ln2+i\frac\pi4}=e^{\frac12\ln2}\cdot e^{i\pi/4}$.
+
+$e^{\frac12\ln2}=\left(e^{\ln2}\right)^{1/2}=\sqrt2$ – det blir beloppet $r$.
+
+$$\sqrt2\left(\cos\frac\pi4+i\sin\frac\pi4\right)=\sqrt2\left(\frac1{\sqrt2}+\frac1{\sqrt2}i\right)=1+i.$$`,
+  '6.34d': r`${EXP}
+
+$e^{i\pi}=\cos\pi+i\sin\pi=-1$.`,
+  '6.34e': r`${EXP}
+
+$e^{3-i}=e^3\cdot e^{-i}=e^3(\cos1-i\sin1)$ (viktig konsekvens från F13: $e^{-i\theta}=\cos\theta-i\sin\theta$).`,
+  '6.36': r`${EXP}
+
+**Belopp:** $|e^z|=|e^x||e^{iy}|=e^x\cdot1=e^x$ (räkneregel 1, och $e^x>0$).
+
+**Argument:** $e^z=e^x\cdot e^{iy}$ är redan på polär form $re^{i\theta}$ med $r=e^x$ och $\theta=y$. Alltså är $\arg e^z=y+2\pi k$, $k$ heltal.`,
+  '6.55b': r`${DEM}
+
+**Polär form:** $1+i\sqrt3=2e^{i\pi/3}$ (F13:s exempel: skissa, $r=2$, $\cos\theta=\frac12$, $\sin\theta=\frac{\sqrt3}2$).
+
+**Höj upp:** $(2e^{i\pi/3})^5=2^5e^{i5\pi/3}=32e^{i5\pi/3}$.
+
+**Tillbaka:** $32\left(\cos\frac{5\pi}3+i\sin\frac{5\pi}3\right)=32\left(\frac12-\frac{\sqrt3}2i\right)=16-16\sqrt3\,i$.
+
+(Samma svar som med binomialsatsen i a), men med mycket mindre räkning.)`,
+  '6.56': r`${R2P}
+
+**Rektangulär form först:** $e^{i\pi/2}=i$, så $1+e^{i\pi/2}=1+i$.
+
+**1. Skissa:** första kvadranten. **2.** $r=\sqrt2$. **3.** $1+i=\sqrt2\left(\frac1{\sqrt2}+\frac1{\sqrt2}i\right)$. **4.** $\theta=\frac\pi4$.
+
+**Svar:** $\sqrt2e^{i\pi/4}$.`,
+  '6.61a': r`${VRID}
+
+Vektorn $(1,2)$ är talet $1+2i$. $i(1+2i)=i+2i^2=-2+i$, alltså $(-2,1)$.`,
+  '6.61b': r`${VRID}
+
+$e^{i\pi/4}=\frac1{\sqrt2}(1+i)$: $(1+2i)\cdot\frac{1+i}{\sqrt2}=\frac{1+i+2i+2i^2}{\sqrt2}=\frac{-1+3i}{\sqrt2}$, alltså $\left(-\frac1{\sqrt2},\frac3{\sqrt2}\right)$.`,
+  '6.61c': r`${VRID}
+
+$e^{i\pi}=-1$: $-(1+2i)=-1-2i$, alltså $(-1,-2)$ (spegling genom origo).`,
+  '6.61d': r`${VRID}
+
+$(1+2i)(\cos\theta+i\sin\theta)=\cos\theta+i\sin\theta+2i\cos\theta-2\sin\theta=(\cos\theta-2\sin\theta)+i(\sin\theta+2\cos\theta)$, alltså punkten $(\cos\theta-2\sin\theta,\ \sin\theta+2\cos\theta)$.`,
+  '6.62': r`${VRID}
+
+**Allmänt (d):** $(x+iy)(\cos\theta+i\sin\theta)=(x\cos\theta-y\sin\theta)+i(x\sin\theta+y\cos\theta)$, så $(x,y)$ hamnar i $(x\cos\theta-y\sin\theta,\ x\sin\theta+y\cos\theta)$.
+
+**Specialfall:**
+- **a)** $\theta=\frac\pi2$: $(-y,x)$.
+- **b)** $\theta=\frac\pi4$: $\left(\frac{x-y}{\sqrt2},\frac{x+y}{\sqrt2}\right)$.
+- **c)** $\theta=\pi$: $(-x,-y)$.`,
   '6.1': r`${RAKNA}
 
 **Definitionen (F12):** för $z=a+bi$ är $\operatorname{Re}z=a$ (delen utan $i$) och $\operatorname{Im}z=b$ (talet framför $i$). ⚠️ $i$ tas **inte** med i imaginärdelen: $\operatorname{Im}(3-5i)=-5$, inte $-5i$.
@@ -207,51 +423,6 @@ $$\operatorname{Im}\left(z+\frac1z\right)=y-\frac{y}{x^2+y^2}=y\left(1-\frac1{x^
 **Reellt** $\iff$ imaginärdelen är 0 $\iff y=0$ eller $x^2+y^2=1$.
 
 **Svar:** reella axeln (utom $z=0$, där $\frac1z$ inte är definierat) och enhetscirkeln $|z|=1$.`,
-  '6.18': r`${POL}
-
-Använd $z=r(\cos\theta+i\sin\theta)$. a) $\sqrt2\left(\frac{1}{\sqrt2}+\frac{i}{\sqrt2}\right)=1+i$. c) $\frac{9\pi}{4}=\frac\pi4+2\pi$, samma som a). f) $\frac{1}{\sqrt2}\left(\frac{1}{\sqrt2}-\frac{i}{\sqrt2}\right)=\frac12(1-i)$. g) $-100\pi$ är ett helt antal varv, så $z=1$.`,
-  '6.19': r`${POL}
-
-$|z|=\sqrt{a^2+b^2}$; argumentet bestäms ur en figur (kvadranten!). d) $-1+i$: $|z|=\sqrt2$, andra kvadranten, vinkeln $\frac{3\pi}4$. e) $-1+i\sqrt3$: $|z|=2$, $\tan\theta=-\sqrt3$ i andra kvadranten ger $\frac{2\pi}3$. f) $\sqrt3+3i$: $|z|=\sqrt{12}=2\sqrt3$, $\tan\theta=\sqrt3$ i första kvadranten ger $\frac\pi3$.`,
-  '6.20': r`${POL}
-
-$|\cos\theta+i\sin\theta|=\sqrt{\cos^2\theta+\sin^2\theta}=1$ för alla reella $\theta$.`,
-  '6.21': r`${POL}
-
-$e^{i\theta}=\cos\theta+i\sin\theta$, så $|e^{i\theta}|=1$ (se 6.20).`,
-  '6.22': r`${POL}
-
-Vid multiplikation adderas argumenten, vid division subtraheras de: a) $\frac\pi3+\frac\pi4=\frac{7\pi}{12}$, b) $\frac\pi3-\frac\pi4=\frac{\pi}{12}$. c) Nej, argumentet av en summa beror även på beloppen.`,
-  '6.23': r`${POL}
-
-$\arg z^{2000}=2000\cdot\frac\pi3=\frac{2000\pi}{3}=666\pi+\frac{2\pi}{3}=333\cdot2\pi+\frac{2\pi}3$, alltså $\frac{2\pi}3$.`,
-  '6.24': r`${POL}
-
-$\arg(1+i\sqrt3)=\frac\pi3$, $\arg(2-2i)=-\frac\pi4$. $\arg z=\frac\pi3-3\left(-\frac\pi4\right)=\frac\pi3+\frac{3\pi}4=\frac{13\pi}{12}$ (+$2\pi k$).`,
-  '6.25': r`${POL}
-
-$\arg(2+2i)=\frac\pi4$, $\arg(1+i\sqrt3)=\frac\pi3$, $\arg(3i)=\frac\pi2$, $\arg(2\sqrt3-2i)=-\frac\pi6$. Totalt $\frac\pi4+\frac\pi3-\frac\pi2+\frac\pi6=\frac{3\pi}{12}=\frac\pi4$.`,
-  '6.27': r`${POL}
-
-$\frac12+i\frac{\sqrt3}2=e^{i\pi/3}$, så talet är $e^{i100\pi/3}$. $\frac{100\pi}{3}=16\cdot2\pi+\frac{4\pi}{3}$, alltså $e^{4\pi i/3}=-\frac12-i\frac{\sqrt3}2$.`,
-  '6.28': r`${POL}
-
-Sätt $c=\cos\theta$, $s=\sin\theta$. Binomialsatsen: $(c+is)^4=c^4+4c^3(is)+6c^2(is)^2+4c(is)^3+(is)^4=(c^4-6c^2s^2+s^4)+i(4c^3s-4cs^3)$. Enligt de Moivre är detta $\cos4\theta+i\sin4\theta$; identifiera real- och imaginärdel.`,
-  '6.29': r`${POL}
-
-$\cos\alpha\sin\beta=\frac{e^{i\alpha}+e^{-i\alpha}}{2}\cdot\frac{e^{i\beta}-e^{-i\beta}}{2i}=\frac{e^{i(\alpha+\beta)}-e^{-i(\alpha+\beta)}}{4i}-\frac{e^{i(\alpha-\beta)}-e^{-i(\alpha-\beta)}}{4i}=\frac12\left(\sin(\alpha+\beta)-\sin(\alpha-\beta)\right)$.`,
-  '6.30': r`${POL}
-
-$\sin^4\theta=\left(\frac{e^{i\theta}-e^{-i\theta}}{2i}\right)^4=\frac{1}{16}\left(e^{4i\theta}-4e^{2i\theta}+6-4e^{-2i\theta}+e^{-4i\theta}\right)=\frac{1}{16}(2\cos4\theta-8\cos2\theta+6)=\frac38-\frac12\cos2\theta+\frac18\cos4\theta$.`,
-  '6.31': r`${POL}
-
-Vridning $\pi/2$ moturs = multiplikation med $e^{i\pi/2}=i$. a) $i\cdot1=i$. b) $i(-3+2i)=-3i+2i^2=-2-3i$.`,
-  '6.34': r`${POL}
-
-$e^{x+iy}=e^x(\cos y+i\sin y)$. a) $e^0=1$. b) $\cos\frac\pi2+i\sin\frac\pi2=i$. c) $e^{\frac12\ln2}=\sqrt2$, så $\sqrt2\left(\frac{1}{\sqrt2}+\frac{i}{\sqrt2}\right)=1+i$. d) $\cos\pi=-1$. e) $e^3(\cos(-1)+i\sin(-1))=e^3\cos1-ie^3\sin1$.`,
-  '6.36': r`${POL}
-
-$e^z=e^xe^{iy}$ och $|e^{iy}|=1$, så $|e^z|=e^x$. Argumentet av $e^xe^{iy}$ är $y$ (mod $2\pi$).`,
   '6.37a': r`${BIN}
 
 $z=x+iy$: $x^2-y^2=5$, $2xy=12$, och $x^2+y^2=|5+12i|=13$. Addera: $x^2=9$; subtrahera: $y^2=4$. $xy=6>0$ ger samma tecken: $z=\pm(3+2i)$.`,
@@ -327,18 +498,6 @@ $x^4=-1$ har rötterna $e^{i(\pi/4+k\pi/2)}$. Para ihop konjugerade par: $(x-e^{
   '6.55a': r`${POL}
 
 $\sum_{k=0}^5\binom5k(i\sqrt3)^k=1+5i\sqrt3-30-30\sqrt3i+45+9\sqrt3i=16-16\sqrt3i$.`,
-  '6.55b': r`${POL}
-
-$1+i\sqrt3=2e^{i\pi/3}$, så talet är $32e^{5\pi i/3}=32\left(\frac12-\frac{\sqrt3}2i\right)=16-16\sqrt3i$.`,
-  '6.56': r`${POL}
-
-$1+e^{i\pi/2}=1+i=\sqrt2e^{i\pi/4}$.`,
-  '6.61': r`${POL}
-
-Vridning vinkeln $\theta$ = multiplikation med $e^{i\theta}$. Vektorn $(1,2)$ är $1+2i$. a) $i(1+2i)=-2+i$. b) $(1+2i)\frac{1+i}{\sqrt2}=\frac{-1+3i}{\sqrt2}$. c) $-(1+2i)$. d) $(1+2i)(\cos\theta+i\sin\theta)=(\cos\theta-2\sin\theta)+i(2\cos\theta+\sin\theta)$.`,
-  '6.62': r`${POL}
-
-Som 6.61 med $x+iy$: $(x+iy)e^{i\theta}=(x\cos\theta-y\sin\theta)+i(x\sin\theta+y\cos\theta)$. Specialfallen $\theta=\frac\pi2,\frac\pi4,\pi$ ger a)–c).`,
   '6.68a': r`${POLY}
 
 Koefficienterna är reella, så konjugatet $1-i\sqrt2$ är också en rot.`,

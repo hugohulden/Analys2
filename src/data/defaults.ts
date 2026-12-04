@@ -9,7 +9,7 @@ export const DEFAULT_SETTINGS: Settings = {
   freeDays: ['2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31', '2027-01-01'],
   maxMinutesWeekday: 180,
   maxMinutesWeekend: 120,
-  dugga2Moments: ['F10', 'F11', 'F12', 'F13', 'F14', 'F15'],
+  dugga2Moments: ['F10', 'F11', 'F12', 'F13'],
   trackFrom: '2026-11-18',
   higherFrom: '2026-12-21',
   bonusPerDugga: 1,
@@ -41,7 +41,7 @@ export function normalizeProgress(raw: unknown): Progress {
   return {
     ...base,
     ...r,
-    settings: { ...base.settings, ...(r.settings ?? {}) },
+    settings: migrateSettings({ ...base.settings, ...(r.settings ?? {}) }),
     exercises: r.exercises ?? {},
     problems: r.problems ?? {},
     srs: r.srs ?? {},
@@ -52,4 +52,10 @@ export function normalizeProgress(raw: unknown): Progress {
     cardReviews: r.cardReviews ?? [],
     lecturesDone: r.lecturesDone ?? {},
   }
+}
+
+/** Läraren har sagt att Dugga 2 gäller F10–F13. Byt ut det gamla förvalet (F10–F15) men rör inte egna val. */
+function migrateSettings(s: Settings): Settings {
+  if (s.dugga2Moments.join() === 'F10,F11,F12,F13,F14,F15') return { ...s, dugga2Moments: ['F10', 'F11', 'F12', 'F13'] }
+  return s
 }

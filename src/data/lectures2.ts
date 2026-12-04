@@ -326,4 +326,68 @@ $|z-w|$ är avståndet mellan $z$ och $w$ i talplanet. Därför är $|z-(1+i)|=2
       { id: 'F12-q5', area: 'komplexa-rakna', q: r`$z\bar z=?$`, a: r`$|z|^2=a^2+b^2$.` },
     ],
   },
+  F13: {
+    id: 'F13', pages: 13, sections: '§6.3 Polär form, de Moivres formel, Eulers formler',
+    keyPoints: [
+      r`Tänk på $z=a+bi$ som en **pil** från origo till punkten $(a,b)$. $r=|z|$ är pilens längd och $\theta=\arg z$ är vinkeln mot positiva $x$-axeln.`,
+      r`$a=r\cos\theta$, $b=r\sin\theta$, alltså $z=r(\cos\theta+i\sin\theta)=re^{i\theta}$ (**polär form**).`,
+      r`**Recept rektangulär → polär:** 1. Skissa. 2. $r=|z|$. 3. Bryt ut $|z|$ så att parentesen blir en punkt på enhetscirkeln. 4. Hitta $\theta$ med $\cos\theta=\dots$, $\sin\theta=\dots$ (rätt kvadrant!).`,
+      r`⚠️ Argumentet är inte entydigt: $\theta+2\pi k$ fungerar också. Vanligast är att välja $\theta\in\,]-\pi,\pi]$ eller $[0,2\pi[$.`,
+      r`**Multiplikation/division:** $r_1e^{i\theta_1}\cdot r_2e^{i\theta_2}=r_1r_2e^{i(\theta_1+\theta_2)}$ – belopp multipliceras, argument adderas. Vid division divideras beloppen och argumenten subtraheras.`,
+      r`**de Moivres formel:** $(e^{i\theta})^n=e^{in\theta}$, alltså $\big(r(\cos\theta+i\sin\theta)\big)^n=r^n(\cos n\theta+i\sin n\theta)$.`,
+      r`**Eulers formler:** $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$, $\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}$.`,
+    ],
+    notes: [
+      { heading: 'Förra gången + komplexa tal som pilar', body: r`$z=a+bi$ med realdel $a$ och imaginärdel $b$, $\bar z=a-bi$ och $|z|=\sqrt{a^2+b^2}=|\bar z|$.
+
+Ibland underlättar det att tänka på komplexa tal som **vektorer** – pilar med längd och riktning, från origo till $z$. Addition och subtraktion blir då addition av pilar. Det leder in på polära koordinater.` },
+      { heading: '§6.3 Polära koordinater', body: r`Låt $r$ = längden på pilen till $z$ och $\theta$ = vinkeln mellan pilen och positiva $x$-axeln. Med den informationen vet vi exakt vart pilen pekar, alltså vilket tal $z=a+bi$ den representerar.
+
+**Samband** (rätvinklig triangel): $\cos\theta=\frac ar\Rightarrow a=r\cos\theta$ och $\sin\theta=\frac br\Rightarrow b=r\sin\theta$. Med hjälp av enhetscirkeln ser man att detta gäller för **alla** vinklar $\theta$, inte bara i första kvadranten.
+$$z=\underbrace{a+bi}_{\text{rektangulär form}}=\underbrace{r\cos\theta+r\sin\theta\cdot i}_{\text{polär form}}.$$
+- $r$ = längden på pilen $=|z|$.
+- $\theta$ kallas **argumentet** till $z$: $\theta=\arg z$.` },
+      { heading: 'Argumentet är inte entydigt', body: r`$\frac\pi3$, $\frac\pi3+2\pi$, $\frac\pi3-2\pi$, $\frac\pi3+4\pi$ … pekar alla åt samma håll. Vanligast är att välja $\theta\in\,]-\pi,\pi]$, alternativt $[0,2\pi[$. Står det "ett argument mellan 0 och $2\pi$" i uppgiften måste du välja det intervallet.` },
+      { heading: 'Kompaktare skrivsätt: $e^{i\theta}$', body: r`$r$ och $\theta$ är det viktiga i polär form, och vi "sätter in samma $\theta$" i cos och sin. Inför därför
+$$\cos\theta+i\sin\theta=e^{i\theta}.$$
+Då är $z=r(\cos\theta+i\sin\theta)=re^{i\theta}$ med $r=|z|$, $\theta=\arg z$. Exempel: $1+\sqrt3i=2e^{i\pi/3}$.
+
+**Räkneregler:**
+1. $|e^{i\theta}|=1$, eftersom $\sqrt{\cos^2\theta+\sin^2\theta}=1$.
+2. $\frac1{e^{i\theta}}=\overline{e^{i\theta}}=e^{-i\theta}$ (förläng med konjugatet; $\cos(-\theta)=\cos\theta$, $\sin(-\theta)=-\sin\theta$).
+3. $e^{i\varphi}e^{i\theta}=e^{i(\varphi+\theta)}$ (multiplicera ut och använd additionsformlerna för sin och cos).
+4. $\frac{e^{i\varphi}}{e^{i\theta}}=e^{i(\varphi-\theta)}$.
+
+**Viktig konsekvens:** $e^{-i\theta}=\cos\theta-i\sin\theta$.` },
+      { heading: 'Multiplikation och division i polär form', body: r`Låt $z_1=r_1e^{i\theta_1}$, $z_2=r_2e^{i\theta_2}$. Då är
+$$z_1z_2=r_1r_2e^{i(\theta_1+\theta_2)},\qquad\frac{z_1}{z_2}=\frac{r_1}{r_2}e^{i(\theta_1-\theta_2)}.$$
+Absolutbelopp multipliceras (divideras), argument adderas (subtraheras):
+$$\arg(z_1z_2)=\arg z_1+\arg z_2,\qquad\arg\frac{z_1}{z_2}=\arg z_1-\arg z_2.$$` },
+      { heading: 'de Moivres formel', body: r`$z=e^{i\pi/3}$ ger $z^2=e^{i\pi/3}e^{i\pi/3}=e^{i\,2\pi/3}$, $z^3=e^{i\pi}$ osv. Allmänt:
+$$(e^{i\theta})^n=e^{in\theta}\quad\text{för alla heltal }n,$$
+alltså $\big(r(\cos\theta+i\sin\theta)\big)^n=r^ne^{in\theta}=r^n(\cos n\theta+i\sin n\theta)$.
+
+**Arbetsgång för höga potenser:** skriv talet på polär form, höj upp (belopp upphöjt, argument gånger $n$), dra bort hela varv ($2\pi k$) och gå tillbaka till rektangulär form.` },
+      { heading: 'Eulers formler', body: r`$$\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2,\qquad\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}.$$
+**Bevis:** $e^{i\theta}+e^{-i\theta}=(\cos\theta+i\sin\theta)+(\cos\theta-i\sin\theta)=2\cos\theta$ och $e^{i\theta}-e^{-i\theta}=2i\sin\theta$.
+
+Används för att skriva om potenser av sin och cos, t.ex. $\sin^2\theta=\frac12-\frac12\cos2\theta$.` },
+    ],
+    examples: [
+      { id: 'F13-e1', title: 'Rektangulär → polär', q: r`Skriv $z=1+\sqrt3i$ på polär form.`, steps: [r`**1. Skissa:** punkten $(1,\sqrt3)$ ligger i första kvadranten.`, r`**2.** $r=|z|=\sqrt{1^2+(\sqrt3)^2}=\sqrt4=2$.`, r`**3. Bryt ut $|z|$:** $z=2\left(\frac12+\frac{\sqrt3}2i\right)$ – parentesen är en punkt på enhetscirkeln.`, r`**4.** $\cos\theta=\frac12$, $\sin\theta=\frac{\sqrt3}2\Rightarrow\theta=\frac\pi3$ (60°).`], answer: r`$z=2\left(\cos\frac\pi3+i\sin\frac\pi3\right)=2e^{i\pi/3}$`, checks: ["eq('2*exp(I*pi/3)', '1+sqrt(3)*I')"] },
+      { id: 'F13-e2', title: 'Polär → rektangulär', q: r`Skriv $z=4e^{i\pi/6}$ på rektangulär form och markera talet i talplanet.`, steps: [r`$z=4\left(\cos\frac\pi6+i\sin\frac\pi6\right)=4\left(\frac{\sqrt3}2+\frac12i\right)$.`, r`$=2\sqrt3+2i$: pilen har längd 4 och vinkeln $\frac\pi6$ mot positiva $x$-axeln.`], answer: r`$z=2\sqrt3+2i$`, checks: ["eq('4*exp(I*pi/6)', '2*sqrt(3)+2*I')"] },
+      { id: 'F13-e3', title: 'Argument och belopp av en produkt', q: r`Låt $z=1+i$, $w=5i$. Bestäm $\arg(zw)$ och $|zw|$, och skriv $zw$ på polär form.`, steps: [r`$\arg(1+i)=\frac\pi4$ och $|1+i|=\sqrt2$ (skissa!). $\arg(5i)=\frac\pi2$ och $|5i|=5$.`, r`$\arg(zw)=\arg z+\arg w=\frac\pi4+\frac\pi2=\frac{3\pi}4$.`, r`$|zw|=|z||w|=5\sqrt2$.`], answer: r`$zw=5\sqrt2\,e^{i3\pi/4}$`, checks: ["eq('(1+I)*5*I', '5*sqrt(2)*exp(3*I*pi/4)')"] },
+      { id: 'F13-e4', title: 'de Moivre: (−1+i)¹²', q: r`Förenkla $(-1+i)^{12}$ med de Moivres formel.`, steps: [r`**Polär form:** skiss – andra kvadranten. $r=\sqrt{(-1)^2+1^2}=\sqrt2$, $-1+i=\sqrt2\left(-\frac1{\sqrt2}+\frac1{\sqrt2}i\right)$.`, r`$\cos\theta=-\frac1{\sqrt2}$, $\sin\theta=\frac1{\sqrt2}\Rightarrow\theta=\pi-\frac\pi4=\frac{3\pi}4$. Alltså $-1+i=\sqrt2e^{i3\pi/4}$.`, r`$(-1+i)^{12}=(\sqrt2)^{12}e^{i\frac{3\pi}4\cdot12}=2^6e^{i9\pi}$.`, r`$9\pi=4\cdot2\pi+\pi$, så $2^6(\cos\pi+i\sin\pi)=64\cdot(-1)=-64$.`], answer: r`$-64$`, checks: ["eq('(-1+I)**12', -64)"] },
+      { id: 'F13-e5', title: 'Kvot av potenser', q: r`Beräkna $\dfrac{(-1+i)^{20}}{(2i)^{15}}$.`, steps: [r`$-1+i=\sqrt2e^{i3\pi/4}$ (förra exemplet) och $2i=2e^{i\pi/2}$.`, r`$\frac{(\sqrt2)^{20}e^{i\frac{3\pi}4\cdot20}}{2^{15}e^{i\frac\pi2\cdot15}}=\frac{2^{10}}{2^{15}}e^{i15\pi}e^{-i\frac{15\pi}2}=2^{-5}e^{i\frac{15\pi}2}$.`, r`$\frac{15\pi}2=8\pi-\frac\pi2=4\cdot2\pi-\frac\pi2$, så $2^{-5}\left(\cos\left(-\frac\pi2\right)+i\sin\left(-\frac\pi2\right)\right)=\frac1{32}(0-i)$.`], answer: r`$-\frac1{32}i$`, checks: ["eq('(-1+I)**20/(2*I)**15', '-I/32')"] },
+      { id: 'F13-e6', title: 'Eulers formel', q: r`Använd Eulers formel för att skriva $\sin^2\theta$ med hjälp av $\cos2\theta$.`, steps: [r`$\sin^2\theta=\left(\frac{e^{i\theta}-e^{-i\theta}}{2i}\right)^2=\frac{e^{2i\theta}-2e^{i\theta}e^{-i\theta}+e^{-2i\theta}}{(2i)^2}$.`, r`$=\frac{e^{2i\theta}-2+e^{-2i\theta}}{-4}=-\frac12\cdot\frac{e^{2i\theta}+e^{-2i\theta}}2+\frac12$.`, r`Den inringade kvoten är $\cos2\theta$ (Euler baklänges).`], answer: r`$\sin^2\theta=\frac12-\frac12\cos2\theta$`, checks: ["eq('sin(x)**2', '1/2-cos(2*x)/2')"] },
+    ],
+    quiz: [
+      { id: 'F13-q1', area: 'komplexa-rakna', q: r`Vad betyder $r$ och $\theta$ i $z=re^{i\theta}$?`, a: r`$r=|z|$ är pilens längd, $\theta=\arg z$ vinkeln mot positiva $x$-axeln.` },
+      { id: 'F13-q2', area: 'komplexa-rakna', q: r`De fyra stegen för att skriva $a+bi$ på polär form?`, a: r`1. Skissa. 2. $r=|z|$. 3. Bryt ut $|z|$. 4. Hitta $\theta$ med $\cos\theta=\frac ar$, $\sin\theta=\frac br$ i rätt kvadrant.` },
+      { id: 'F13-q3', area: 'komplexa-rakna', q: r`Vad händer med belopp och argument vid multiplikation och division?`, a: r`Belopp multipliceras/divideras, argument adderas/subtraheras.` },
+      { id: 'F13-q4', area: 'komplexa-rakna', q: r`Vad säger de Moivres formel?`, a: r`$(e^{i\theta})^n=e^{in\theta}$, dvs. $(r(\cos\theta+i\sin\theta))^n=r^n(\cos n\theta+i\sin n\theta)$.` },
+      { id: 'F13-q5', area: 'komplexa-rakna', q: r`Eulers formler för $\cos\theta$ och $\sin\theta$?`, a: r`$\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$, $\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}$.` },
+      { id: 'F13-q6', area: 'komplexa-rakna', q: r`Är argumentet entydigt?`, a: r`Nej – $\theta+2\pi k$ ger samma tal. Vanligt val: $]-\pi,\pi]$ eller $[0,2\pi[$.` },
+    ],
+  },
 }
