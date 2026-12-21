@@ -14,6 +14,8 @@ export default defineConfig({
     // NO_PWA=1 bygger utan service worker (t.ex. för förhandsvisning som vanlig webbsida).
     process.env.NO_PWA ? null : VitePWA({
       registerType: 'autoUpdate',
+      // Registreras i main.tsx, som söker efter uppdateringar och laddar om automatiskt.
+      injectRegister: false,
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'figurer/*'],
       manifest: {
         name: 'Analys 2 – studiecoach',
@@ -33,6 +35,19 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,jpg,woff2,ico,webmanifest}'],
+        // Föreläsningsbilderna (~20 MB) förcachas inte: då blir varje uppdatering liten
+        // och hinner installeras. De sparas i stället när de visas första gången.
+        globIgnores: ['forelasningar/**'],
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/forelasningar/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'forelasningar', expiration: { maxEntries: 400 } },
+          },
+        ],
         navigateFallback: 'index.html',
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       },
