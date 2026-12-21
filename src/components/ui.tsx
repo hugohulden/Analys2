@@ -16,6 +16,31 @@ function inlineMarkup(s: string) {
     .replace(/(^|<br\/>)- /g, '$1• ')
 }
 
+/** Rader som börjar med | blir en tabell (första raden rubrik om den inte är tom, |---| hoppas över). */
+function markupWithTables(para: string): string {
+  const lines = para.split('\n')
+  const out: string[] = []
+  let i = 0
+  while (i < lines.length) {
+    if (!lines[i].trim().startsWith('|')) {
+      const start = i
+      while (i < lines.length && !lines[i].trim().startsWith('|')) i++
+      out.push(inlineMarkup(lines.slice(start, i).join('\n')))
+      continue
+    }
+    const rows: string[][] = []
+    while (i < lines.length && lines[i].trim().startsWith('|')) {
+      const cells = lines[i].trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim())
+      if (!cells.every((c) => /^:?-+:?$/.test(c))) rows.push(cells)
+      i++
+    }
+    const head = rows[0] && rows[0].some((c) => c) ? rows.shift() : (rows.shift(), undefined)
+    const tr = (cells: string[], tag: string) => `<tr>${cells.map((c) => `<${tag}>${inlineMarkup(c)}</${tag}>`).join('')}</tr>`
+    out.push(`<table class="rtable">${head ? `<thead>${tr(head, 'th')}</thead>` : ''}<tbody>${rows.map((r) => tr(r, 'td')).join('')}</tbody></table>`)
+  }
+  return out.join('<br/>').replace(/<br\/><table/g, '<table').replace(/<\/table><br\/>/g, '</table>')
+}
+
 /** Markdown-light med KaTeX: stycken, **fet**, *kursiv*, $inline$ och $$display$$. */
 export function renderRich(text: string): string {
   const hit = cache.get(text)
@@ -30,7 +55,7 @@ export function renderRich(text: string): string {
         math.push(katex.renderToString(display ? d : i!, { displayMode: display, throwOnError: false, strict: 'ignore' }))
         return `\u0000${math.length - 1}\u0000`
       })
-      const out = inlineMarkup(masked).replace(/\u0000(\d+)\u0000/g, (_, n: string) => math[Number(n)])
+      const out = markupWithTables(masked).replace(/\u0000(\d+)\u0000/g, (_, n: string) => math[Number(n)])
       return `<div class="para">${out}</div>`
     })
     .join('')

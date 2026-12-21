@@ -364,8 +364,9 @@ Dessutom gäller **triangelolikheten** $\left|\int_a^bf\,dx\right|\le\int_a^b|f|
 }
 
 import { LECTURES_2 } from './lectures2'
+import { LECTURES_3 } from './lectures3'
 
-export const LECTURES: Record<string, Lecture> = { ...LECTURES_1, ...LECTURES_2 }
+export const LECTURES: Record<string, Lecture> = { ...LECTURES_1, ...LECTURES_2, ...LECTURES_3 }
 
 /** Alla lärarexempel med kontroller (för scripts/verify.py). */
 export const LECTURE_EXAMPLES = Object.values(LECTURES).flatMap((l) => l.examples)

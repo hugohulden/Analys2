@@ -10,6 +10,7 @@ Allt är på svenska och fungerar helt offline efter första besöket. Det finns
 |---|---|
 | **Idag** | Nedräkning och dagens pass. Varje pass **börjar med föreläsningen**: gå igenom appens sammanfattning av föreläsningen (anteckningar, lärarens exempel, kontrollfrågor) och bocka av. Missade föreläsningar kommer först (en per föreläsningsdag, upp till tre på dagar utan ny föreläsning). Sedan ikapp, dagens G-övningar, tentauppgift och repetition. "Mindre tid" ger en kortversion. |
 | **Dugga 2** | Allt inför Dugga 2 på ett ställe, med **F10–F13** som läraren angett: nedräkning, takt (uppgifter per dag), bokuppgifterna per föreläsning med G först och högre nivå infällt (de som visades på Ö-passen är märkta), 29 tenta- och variantuppgifter i duggastil, mini-dugga på tid, "Måste kunna" och snabbquiz. |
+| **Föreläsningar** | F2–F19 med inskannade sidor, sammanfattning, lärarens exempel (med verifierade svar) och kontrollfrågor. Bokens lösningsförslag följer samma metoder som läraren använder på föreläsningarna. |
 | **Kursplan** | Hela schemat vecka för vecka. Varje övning (även uppdelade intervall och deluppgifter) har ✅/🟡/❌. 🟡 och ❌ hamnar i repetitionen och listas under "Fråga på Ö-passet". Progress visas per vecka och per område. |
 | **Tentor** | 107 uppgifter: 3 tentor, 5 duggor och 39 egna varianter. Uppgifterna avslöjas stegvis (ledtråd → metod → lösning → svar), och du rättar dig själv efter varje försök. Det går att filtrera på område, källa, poäng och status. |
 | **Simulering** | Riktig tenta (4 h med timer), mixtenta (en uppgift per tentaplats), mini-dugga (3 × 2 p, 1 h), självrättning, betyg och historik med trend. |
@@ -36,7 +37,7 @@ Varje uppgift har en lista `checks` med anrop som kontrollerar svaret med **symp
 
 ```bash
 pip install sympy
-npm run verify     # 509 uppgifter/deluppgifter, 580 kontroller
+npm run verify     # 538 uppgifter/deluppgifter, 612 kontroller
 ```
 
 ## Deploya till GitHub Pages

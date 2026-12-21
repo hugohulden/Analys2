@@ -7,7 +7,7 @@ import { srsKey } from '../logic/leitner'
 import { useStore } from '../state/store'
 import { toggleLecture } from '../logic/actions'
 import { go } from '../state/router'
-import { Collapsible, Pill, Rich } from '../components/ui'
+import { Collapsible, Pill, Rich, RichInline } from '../components/ui'
 import { PracticeGuide, PreviewGuide } from '../components/MomentGuide'
 import { ExampleCard } from '../components/ExampleCard'
 
@@ -87,7 +87,7 @@ function LecturePage({ id }: { id: string }) {
             <h2>📝 Anteckningarna, sammanfattade</h2>
             <p className="small muted">I samma ordning som på föreläsningen, med lärarens beteckningar.</p>
             {lec.notes.map((n, i) => (
-              <Collapsible key={i} title={<strong>{n.heading}</strong>} defaultOpen={i === 0}>
+              <Collapsible key={i} title={<strong><RichInline text={n.heading} /></strong>} defaultOpen={i === 0}>
                 <Rich text={n.body} />
               </Collapsible>
             ))}

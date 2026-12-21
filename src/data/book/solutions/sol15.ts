@@ -12,14 +12,16 @@ const REC = r`**Metod (F10): receptet för linjära ekvationer av ordning 1.**
 5. Dela med $e^{G(x)}$.`
 const SEP = r`**Metod (F11): separabel ekvation.** Samla allt med $y$ i VL och allt med $x$ i HL: $g(y)\,y'=h(x)$, alltså $g(y)\,dy=h(x)\,dx$. Integrera båda leden, $\int g(y)\,dy=\int h(x)\,dx$ (implicit lösning), och lös sedan ut $y$ om det går. ⚠️ Har du delat med något som kan vara 0 måste du kontrollera om det ger en lösning.`
 const MOD = r`**Metod (F11/F12): modellera.** Inför beteckningar (vad är $y(t)$, vilken enhet?). "Ändras med en hastighet" är $y'(t)$, och "proportionell mot …" är $k\cdot(\dots)$. Skriv upp begynnelsevillkoret, lös ekvationen (oftast linjär) och svara på frågan.`
-const KAR = r`**Metod (bok §15.3): karakteristisk ekvation.** För $y''+ay'+by=0$ sätter man in $y=e^{rx}$ och får $r^2+ar+b=0$.
-- Två reella rötter $r_1\ne r_2$: $y=Ae^{r_1x}+Be^{r_2x}$.
-- Dubbelrot $r$: $y=(Ax+B)e^{rx}$.
-- Komplexa rötter $\alpha\pm\beta i$: $y=e^{\alpha x}(A\cos\beta x+B\sin\beta x)$.`
-const INH = r`**Metod (bok §15.4): $y=y_h+y_p$.** Lös först den homogena ekvationen (karakteristisk ekvation), och hitta sedan **en** partikulärlösning $y_p$ med en ansats av samma typ som högerledet. Sätt in och identifiera koefficienter.
-⚠️ **Resonans:** om ansatsen redan löser den homogena ekvationen multiplicerar man den med $x$ (en gång för enkelrot, $x^2$ för dubbelrot).`
+const KAR = r`**Metod (F16): karakteristisk ekvation.** Ansatsen $y=Ce^{rx}$ i $y''+ay'+by=0$ ger $Ce^{rx}(r^2+ar+b)=0$, alltså $r^2+ar+b=0$. Lös den (pq) och välj fall:
+- Två olika reella rötter: $y=C_1e^{r_1x}+C_2e^{r_2x}$.
+- Reell dubbelrot $r$: $y=C_1e^{rx}+C_2\,x\,e^{rx}$ (obs! $x$:et).
+- Komplexa rötter $\alpha\pm i\beta$: $y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$.
 
-/** Lösningsförslag kapitel 15 – följer F10–F12 (ordning 1) och boken (ordning 2). */
+Två godtyckliga konstanter (boken kallar dem $A$, $B$) ⇒ två villkor behövs. Sätt in villkoren i $y$ respektive $y'$.`
+const INH = r`**Metod (F17): $y=y_h+y_p$.** 1. Lös den homogena ekvationen med karakteristisk ekvation → $y_h$. 2. "Gissa" en partikulärlösning $y_p$ av samma typ som HL: polynom → polynom av samma grad; $\sin kx$/$\cos kx$ → $a\cos kx+b\sin kx$ (båda!); $e^{kx}$ → $ae^{kx}$; polynom$\cdot e^{kx}$ → polynom$\cdot e^{kx}$. Derivera två gånger, sätt in och identifiera koefficienterna. 3. $y=y_h+y_p$, och först därefter begynnelse-/randvillkor.
+⚠️ **Funkar det inte** (systemet saknar lösning, t.ex. $0\cdot a=1$) finns ansatsen redan i $y_h$: testa $y_p=x\cdot$(gamla ansatsen), och vid behov $x$ en gång till.`
+
+/** Lösningsförslag kapitel 15 – följer F10–F12 (ordning 1) och F16–F17 (ordning 2). */
 export const SOL15: Record<string, string> = {
   '15.1': r`${DIREKT}
 
@@ -584,12 +586,15 @@ Identifiera: $2a=1\Rightarrow a=\frac12$; $-\frac32+2b=1\Rightarrow b=\frac54$.
 **Svar:** $y=Ae^x+Be^{2x}+\frac1{12}e^{5x}$.`,
   '15.49b': r`${INH}
 
-**Homogen:** $y_h=Ae^x+Be^{2x}$.
+**1. Homogen:** $r^2-3r+2=(r-1)(r-2)=0$, $r=1,2$: $y_h=Ae^x+Be^{2x}$.
 
-**Resonans:** $ae^{2x}$ löser den homogena ekvationen (2 är en enkelrot), så ansätt $y_p=axe^{2x}$:
-- $y_p'=a(1+2x)e^{2x}$, $y_p''=a(4+4x)e^{2x}$.
+**2. Partikulär:** HL $=e^{2x}$, så första gissningen är $y_p=ae^{2x}$. Men $e^{2x}$ **finns redan i $y_h$**. Prövar man ändå får man (som på F17) $4a-6a+2a=0\cdot a=1$, som saknar lösning. Testa ny ansats $y_p=x\cdot$(gamla ansatsen) $=axe^{2x}$:
+- $y_p'=ae^{2x}+2axe^{2x}=a(1+2x)e^{2x}$
+- $y_p''=2ae^{2x}+2a(1+2x)e^{2x}=a(4+4x)e^{2x}$
 
-**Sätt in:** $a e^{2x}\left[(4+4x)-3(1+2x)+2x\right]=ae^{2x}=e^{2x}\Rightarrow a=1$.
+**Sätt in** och dela med $e^{2x}$:
+$$a(4+4x)-3a(1+2x)+2ax=a+(4a-6a+2a)x=a=1.$$
+**3.** $y=y_h+y_p$.
 
 **Svar:** $y=Ae^x+Be^{2x}+xe^{2x}$.`,
   '15.49c': r`${INH}
@@ -605,30 +610,36 @@ Identifiera: $2a=1\Rightarrow a=\frac12$; $-\frac32+2b=1\Rightarrow b=\frac54$.
 **Svar:** $y=(1+2x)e^{-3x}+e^{-x}$.`,
   '15.49d': r`${INH}
 
-**Homogen:** $(r+1)^2=0$, dubbelrot $-1$: $y_h=(A+Bx)e^{-x}$.
+**1. Homogen:** $r^2+2r+1=(r+1)^2=0$, dubbelrot $r=-1$: $y_h=Ae^{-x}+Bxe^{-x}$.
 
-**Resonans (dubbelrot):** ansatsen $(ax+b)e^{-x}$ multipliceras med $x^2$: $y_p=(ax^3+bx^2)e^{-x}=u\,e^{-x}$.
+**2. Partikulär:** HL $=xe^{-x}$ = (polynom av grad 1)$\cdot e^{-x}$, så första ansatsen är $(ax+b)e^{-x}$. Men både $e^{-x}$ och $xe^{-x}$ **finns i $y_h$** – den ansatsen ger bara $0=x e^{-x}$. Multiplicera med $x$: $(ax^2+bx)e^{-x}$, men $bxe^{-x}$ finns fortfarande i $y_h$. Multiplicera med $x$ en gång till:
+$$y_p=(ax^3+bx^2)e^{-x}.$$
+**Derivera** (produktregeln):
+- $y_p'=(3ax^2+2bx)e^{-x}-(ax^3+bx^2)e^{-x}=\big(-ax^3+(3a-b)x^2+2bx\big)e^{-x}$
+- $y_p''=\big(ax^3+(b-6a)x^2+(6a-4b)x+2b\big)e^{-x}$
 
-**Derivera:** $y_p'=(u'-u)e^{-x}$, $y_p''=(u''-2u'+u)e^{-x}$. Insatt:
-$$y_p''+2y_p'+y_p=e^{-x}\left(u''-2u'+u+2u'-2u+u\right)=u''e^{-x}.$$
-Alltså ska $u''=6ax+2b=x$: $a=\frac16$, $b=0$, $y_p=\frac{x^3}6e^{-x}$.
+**Sätt in** $y_p''+2y_p'+y_p$ och dela med $e^{-x}$. $x^3$- och $x^2$-termerna tar ut varandra, och kvar blir
+$$6ax+2b=x\quad\Rightarrow\quad a=\frac16,\ b=0,\qquad y_p=\frac{x^3}6e^{-x}.$$
+**3. Allmän lösning:** $y=\left(A+Bx+\frac{x^3}6\right)e^{-x}$.
 
-**Allmän lösning:** $y=\left(A+Bx+\frac{x^3}6\right)e^{-x}$.
-
-**Villkoren:** $y(0)=A=1$. $y'=\left(B+\frac{x^2}2\right)e^{-x}-\left(A+Bx+\frac{x^3}6\right)e^{-x}$, $y'(0)=B-A=0\Rightarrow B=1$.
+**Villkoren:** $y(0)=A=1$. $y'=\left(B+\frac{x^2}2\right)e^{-x}-\left(A+Bx+\frac{x^3}6\right)e^{-x}$, så $y'(0)=B-A=0\Rightarrow B=1$.
 
 **Svar:** $y=\left(1+x+\frac{x^3}6\right)e^{-x}$.`,
   '15.50': r`${INH}
 
-**Homogen:** $(r+1)^2=0$: $y_h=(Ax+B)e^{-x}$.
+**1. Homogen:** $(r+1)^2=0$: $y_h=Ae^{-x}+Bxe^{-x}$.
 
-**Superposition:** hitta en partikulärlösning för varje term i HL och addera.
+**2. Superposition (sista satsen på F17):** hitta en partikulärlösning för varje term i HL och addera dem.
 
-**För $e^x$:** $1$ är inte en rot, $y_1=ae^x$: $(1+2+1)a=1\Rightarrow a=\frac14$.
+**För $e^x$:** $e^x$ finns inte i $y_h$, ansätt $y_1=ae^x$: $y_1'=y_1''=ae^x$, så $a+2a+a=4a=1\Rightarrow a=\frac14$.
 
-**För $e^{-x}$:** dubbelrot ⇒ multiplicera med $x^2$: $y_2=ax^2e^{-x}$. Som i 15.49 d gäller $y_2''+2y_2'+y_2=u''e^{-x}$ med $u=ax^2$, så $2a=1\Rightarrow a=\frac12$.
+**För $e^{-x}$:** både $ae^{-x}$ och $axe^{-x}$ finns i $y_h$, så multiplicera med $x$ två gånger: $y_2=ax^2e^{-x}$.
+- $y_2'=a(2x-x^2)e^{-x}$
+- $y_2''=a(2-4x+x^2)e^{-x}$
 
-**Svar:** $y=(Ax+B)e^{-x}+\frac14e^x+\frac12x^2e^{-x}$.`,
+Insatt (dela med $e^{-x}$): $a(2-4x+x^2)+2a(2x-x^2)+ax^2=2a=1\Rightarrow a=\frac12$.
+
+**3. Svar:** $y=(Ax+B)e^{-x}+\frac14e^x+\frac12x^2e^{-x}$.`,
   '15.51': r`${INH}
 
 **Homogen:** $r^2-3r-4=(r-4)(r+1)$: $y_h=Ae^{4x}+Be^{-x}$.
@@ -657,13 +668,17 @@ $$ae^{-x}\left[(x-2)-3(1-x)-4x\right]=-5ae^{-x}=5e^{-x}\Rightarrow a=-1.$$
 **Svar:** $y=e^{-x}\left(\frac{x^3}6-x-1\right)+1$.`,
   '15.53': r`${INH}
 
-**Homogen:** $r=\pm2i$: $y_h=A\cos2x+B\sin2x$.
+**1. Homogen:** $r^2+4=0\iff r=\pm2i$ ($\alpha=0$, $\beta=2$): $y_h=A\cos2x+B\sin2x$.
 
-**Resonans:** $\sin2x$ löser den homogena ekvationen. Ansätt $y_p=x\,u$ med $u=a\cos2x+b\sin2x$. Eftersom $u''=-4u$ blir
-$$y_p''=2u'+xu''=2u'-4xu\quad\Rightarrow\quad y_p''+4y_p=2u'.$$
-$2u'=-4a\sin2x+4b\cos2x=\sin2x\Rightarrow a=-\frac14$, $b=0$.
+**2. Partikulär:** HL är trigonometriskt, så första ansatsen är $a\cos2x+b\sin2x$ – men den **finns i $y_h$**. Testa $y_p=x(a\cos2x+b\sin2x)$:
+- $y_p'=(a\cos2x+b\sin2x)+x(-2a\sin2x+2b\cos2x)$
+- $y_p''=2(-2a\sin2x+2b\cos2x)+x(-4a\cos2x-4b\sin2x)$
 
-**Svar:** $y=A\cos2x+B\sin2x-\frac14x\cos2x$.`,
+**Sätt in:** $x$-termerna i $y_p''$ tar ut $4y_p$:
+$$y_p''+4y_p=-4a\sin2x+4b\cos2x=\sin2x.$$
+Sinustermerna: $-4a=1$. Cosinustermerna: $4b=0$. Alltså $a=-\frac14$, $b=0$.
+
+**3. Svar:** $y=A\cos2x+B\sin2x-\frac14x\cos2x$.`,
   '15.54a': r`${INH}
 
 **Homogen:** $r^2-2r-1=0\iff r=1\pm\sqrt2$: $y_h=Ae^{(1+\sqrt2)x}+Be^{(1-\sqrt2)x}$.
@@ -698,11 +713,19 @@ $$(4a-2b)\cos x+(2a+4b)\sin x=\sin x\Rightarrow b=2a,\ 10a=1\Rightarrow a=\frac1
 **Svar:** $y=e^x(A\cos2x+B\sin2x)+\frac15+\frac1{10}\cos x+\frac15\sin x$.`,
   '15.54e': r`${INH}
 
-**Homogen:** $y_h=A\cos2x+B\sin2x$.
+**1. Homogen:** $r=\pm2i$: $y_h=A\cos2x+B\sin2x$.
 
-**Superposition:** för $1$: $4c=1\Rightarrow c=\frac14$. För $\cos2x$ – **resonans**: $y_p=x(a\cos2x+b\sin2x)$ ger som i 15.53 $y_p''+4y_p=2u'=-4a\sin2x+4b\cos2x=\cos2x$, alltså $a=0$, $b=\frac14$.
+**2. Superposition:** en partikulärlösning per term i HL.
 
-**Svar:** $y=A\cos2x+B\sin2x+\frac14+\frac x4\sin2x$.`,
+**För $1$:** $y_1=c$: $4c=1\Rightarrow c=\frac14$.
+
+**För $\cos2x$:** ansatsen $a\cos2x+b\sin2x$ **finns i $y_h$**, så testa $y_2=x(a\cos2x+b\sin2x)$. Precis som i 15.53:
+- $y_2'=(a\cos2x+b\sin2x)+x(-2a\sin2x+2b\cos2x)$
+- $y_2''=2(-2a\sin2x+2b\cos2x)-4x(a\cos2x+b\sin2x)$
+
+så $y_2''+4y_2=-4a\sin2x+4b\cos2x=\cos2x$, alltså $a=0$, $b=\frac14$.
+
+**3. Svar:** $y=A\cos2x+B\sin2x+\frac14+\frac x4\sin2x$.`,
   '15.55': r`**Metod (bokens tips + F12): komplex ansats.** $e^{3x}\cos x=\operatorname{Re}\,e^{(3+i)x}$ eftersom $e^{(3+i)x}=e^{3x}(\cos x+i\sin x)$. Lös ekvationen med HL $e^{(3+i)x}$ och ta realdelen av lösningen.
 
 **Homogen:** $r^2-3r+2=(r-1)(r-2)$: $y_h=Ae^x+Be^{2x}$.
@@ -747,11 +770,15 @@ $C=\frac1{-1+2i}=\frac{-1-2i}{(-1)^2+2^2}=\frac{-1-2i}5$ (förläng med konjugat
 **Svar:** $y=\frac43\sin x$.`,
   '15.58': r`${INH}
 
-**Homogen:** $r^2+9=0\iff r=\pm3i$: $y_h=A\cos3x+B\sin3x$. HL $\sin\alpha x$ löser den homogena ekvationen precis när $\alpha=3$.
+**1. Homogen:** $r^2+9=0\iff r=\pm3i$: $y_h=A\cos3x+B\sin3x$. HL $\sin\alpha x$ löser den homogena ekvationen precis när $\alpha=3$.
 
-**Resonans med $\alpha=3$:** $y_p=x\,u$, $u=a\cos3x+b\sin3x$. Eftersom $u''=-9u$ blir $y_p''+9y_p=2u'=-6a\sin3x+6b\cos3x=\sin3x$, så $a=-\frac16$, $b=0$.
+**2. Partikulär för $\alpha=3$:** ansatsen $a\cos3x+b\sin3x$ **finns i $y_h$** (insatt ger den $0=\sin3x$). Testa $y_p=x(a\cos3x+b\sin3x)$:
+- $y_p'=(a\cos3x+b\sin3x)+x(-3a\sin3x+3b\cos3x)$
+- $y_p''=2(-3a\sin3x+3b\cos3x)-9x(a\cos3x+b\sin3x)$
 
-**Svar:** $\alpha=3$ och $y=\left(A-\frac x6\right)\cos3x+B\sin3x$.`,
+**Sätt in:** $y_p''+9y_p=-6a\sin3x+6b\cos3x=\sin3x$, så $a=-\frac16$, $b=0$.
+
+**3. Svar:** $\alpha=3$ och $y=A\cos3x+B\sin3x-\frac x6\cos3x=\left(A-\frac x6\right)\cos3x+B\sin3x$.`,
   '15.63': r`${MOD}
 
 **Modell:** $T(t)$ = innertemperaturen efter $t$ h. "Sänkningen per tidsenhet proportionell mot skillnaden" – precis som kaffet i F12:

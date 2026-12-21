@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { LectureExample } from '../data/lectures'
-import { Rich } from './ui'
+import { Rich, RichInline } from './ui'
 
 /** Lärarens exempel med stegvis avslöjande lösning. */
 export function ExampleCard({ e, n }: { e: LectureExample; n: number }) {
@@ -10,7 +10,7 @@ export function ExampleCard({ e, n }: { e: LectureExample; n: number }) {
     <div className="example">
       <div className="row between">
         <h3>
-          Exempel {n}: {e.title}
+          Exempel {n}: <RichInline text={e.title} />
         </h3>
       </div>
       <Rich text={e.q} />

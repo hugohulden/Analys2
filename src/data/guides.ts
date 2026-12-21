@@ -301,72 +301,88 @@ Halverat då $e^{-t/20}=\frac12$, alltså $t=20\ln2\approx14$ min.
 **Vanliga fel.** Att ta $\arctan\frac ba$ utan att kolla kvadranten. Att räkna ut stora potenser rektangulärt. Att inte reducera argumentet till det efterfrågade intervallet.`,
   },
   F14: {
-    preview: r`**Vad handlar det om?** Ekvationer med komplexa tal.
+    preview: r`**Vad handlar det om?** Ekvationer med komplexa tal: lärarens fall för andragradsekvationer och algebrans fundamentalsats.
 
-- **Binomisk ekvation $z^n=w$.** Skriv $z=re^{i\theta}$ och $w=|w|e^{i\varphi}$. Då är $r^n=|w|$ och $n\theta=\varphi+2\pi k$. Det finns *exakt $n$ rötter*, jämnt fördelade på en cirkel.
-- **Andragradsekvationer.** Kvadratkomplettera. Leder det till $w^2=a+bi$ med en "ful" vinkel, sätt $w=x+iy$ och jämför real- och imaginärdel. Använd också $x^2+y^2=|a+bi|$.
+- **Ekvationer med $\bar z$.** Ansätt $z=a+bi$ och jämför real- och imaginärdel.
+- **Andragradsekvationer, fall 1.** $q$ är reellt och $p$ är reellt eller rent imaginärt: använd pq-formeln.
+- **Fall 2: $z^2=u$.** Ansätt $z=a+bi$. Då är $a^2-b^2=\operatorname{Re}u$ och $2ab=\operatorname{Im}u$, och *hjälpekvationen* ger $a^2+b^2=|u|$.
+- **Fall 3: allmänt.** Kvadratkomplettera, sätt $w=z+\frac p2$ och lös $w^2=u$ som i fall 2.
+- **Sats 6.2–6.4.** Ett polynom av grad $n$ har $n$ rötter. Med reella koefficienter kommer rötterna i konjugerade par.
 
-**Varför?** Uppgift 2 på tentan (5–8 p): $z^3=27i$, $z^2=3-4i$.`,
-    practice: r`**Vad övningarna tränar (6.37–6.41, polynomekvationer.pdf).** Binomiska ekvationer och andragradsekvationer med komplexa tal.
+**Varför?** Uppgift 2 på tentan (5–8 p), t.ex. $z^2=3-4i$.`,
+    practice: r`**Vad övningarna tränar (6.37–6.41).** Andragradsekvationer enligt fall 1–3 och ekvationer med $\bar z$.
 
-**Löst exempel 1.** $z^3=-8$. $-8=8e^{i\pi}$, så $r=2$ och $\theta=\frac\pi3+\frac{2\pi k}3$. Rötterna är $2e^{i\pi/3}=1+i\sqrt3$, $2e^{i\pi}=-2$ och $2e^{i5\pi/3}=1-i\sqrt3$.
+**Löst exempel 1 (fall 2).** $z^2=3-4i$. Ansätt $z=a+bi$: $a^2-b^2=3$ och $2ab=-4$. Hjälpekvationen ger $a^2+b^2=|3-4i|=5$. Addera: $2a^2=8$, så $a=\pm2$ och $b=-\frac2a=\mp1$. Alltså $z=\pm(2-i)$.
 
-**Löst exempel 2.** $z^2+2z+5=0$. Kvadratkomplettera: $(z+1)^2=-4$, så $z+1=\pm2i$ och $z=-1\pm2i$.
+**Löst exempel 2 (fall 3).** $z^2+2z+5=0$. Kvadratkomplettera: $(z+1)^2=-4$. Sätt $w=z+1$, så $w^2=-4$ och $w=\pm2i$. Då är $z=-1\pm2i$.
 
-**Vanliga fel.** Att bara ange en rot. Fel teckenkombination när man löser $z^2=a+bi$ med $z=x+iy$ ($xy$ ska ha samma tecken som $b$).`,
+**Vanliga fel.** Att glömma hjälpekvationen och fastna i en fjärdegradsekvation. Fel teckenkombination: $ab$ ska ha samma tecken som $\operatorname{Im}u$. Att bara ange en rot.`,
   },
   F15: {
-    preview: r`**Del 1: Polynomekvationer.**
-- *Algebrans fundamentalsats:* ett polynom av grad $n$ har $n$ rötter (räknade med multiplicitet).
-- *Faktorsatsen:* $z_0$ är en rot $\iff(z-z_0)$ är en faktor.
-- Med *reella koefficienter* kommer icke-reella rötter i konjugerade par.
+    preview: r`**Del 1: Polynomekvationer med en känd rot.**
+- Med *reella koefficienter* är också konjugatet en rot.
+- Multiplicera ihop faktorerna och *polynomdividera* (liggande stolen). Kvoten ger resten av rötterna.
+- **Varning:** är någon koefficient icke-reell gäller inte konjugatregeln.
 
-Har man en rot kan man alltså dividera bort en faktor (polynomdivision).
+**Del 2: Binomiska ekvationer $z^n=u$, i sex steg.**
+1. Skriv $z=re^{i\theta}$.
+2. Skriv $u$ på polär form.
+3. Sätt de två leden lika.
+4. Jämför: $r^n=|u|$ och $n\theta=\arg u+k2\pi$.
+5. Lös ut $r$ och $\theta$, med $k=0,\dots,n-1$.
+6. Sätt ihop lösningarna.
 
-**Del 2: DE av ordning 2.** $y''+ay'+by=h(x)$. Allmänna lösningen är $y=y_h+y_p$: lösningen till den homogena ekvationen plus en partikulärlösning. Den homogena löses med *karakteristiska ekvationen* $r^2+ar+b=0$.
+Rötterna ligger jämnt fördelade på en cirkel.
 
-**Varför?** Omtentans 2b (given rot $2i$) och tentauppgift 8 (5–6 p).`,
-    practice: r`**Vad övningarna tränar (6.44–6.68, 15.36).** Faktorsatsen och konjugatregeln, samt enkla DE av ordning 2.
+**Varför?** Omtentans 2b (given rot $2i$) och $z^3=27i$-uppgifter.`,
+    practice: r`**Vad övningarna tränar (6.43–6.52, 6.68).** Konjugatregeln, polynomdivision och binomiska ekvationer.
 
-**Löst exempel 1.** $z^3-3z^2+4z-2=0$. Testa små heltal: $z=1$ ger $1-3+4-2=0$, så $(z-1)$ är en faktor. Polynomdivision: $(z-1)(z^2-2z+2)=0$. Sedan $z^2-2z+2=0\iff(z-1)^2=-1\iff z=1\pm i$.
+**Löst exempel 1.** $z^3=-8$. Sätt $z=re^{i\theta}$ och $-8=8e^{i\pi}$. Då är $r^3=8$ och $3\theta=\pi+k2\pi$, så $r=2$ och $\theta=\frac\pi3+\frac{2\pi k}3$ med $k=0,1,2$. Rötterna är $1+i\sqrt3$, $-2$ och $1-i\sqrt3$.
 
-**Löst exempel 2.** $y''=6x$, $y(0)=1$, $y'(0)=0$. Integrera två gånger: $y'=3x^2+C_1$ med $C_1=0$, och sedan $y=x^3+C_2$ med $C_2=1$. Alltså $y=x^3+1$.
+**Löst exempel 2.** $z^3-3z^2+4z-2=0$ med den kända roten $1+i$. Konjugatet $1-i$ är också en rot, och $(z-1-i)(z-1+i)=z^2-2z+2$. Polynomdivision ger $z^3-3z^2+4z-2=(z^2-2z+2)(z-1)$, så den tredje roten är $z=1$.
 
-**Vanliga fel.** Att använda konjugatregeln när koefficienterna inte är reella. Att glömma en rot vid divisionen.`,
+**Vanliga fel.** Att använda konjugatregeln när koefficienterna inte är reella. Att ta fler eller färre än $n$ värden på $k$.`,
   },
   F16: {
-    preview: r`**Vad handlar det om?** Homogena DE av ordning 2 med konstanta koefficienter, $y''+ay'+by=0$. Ansatsen $y=e^{rx}$ ger karakteristiska ekvationen $r^2+ar+b=0$. Tre fall:
-- två reella rötter: $y=C_1e^{r_1x}+C_2e^{r_2x}$,
-- dubbelrot: $y=(C_1+C_2x)e^{rx}$,
-- komplexa rötter $\alpha\pm\beta i$: $y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$.
+    preview: r`**Vad handlar det om?** DE av ordning 2.
 
-**Partikulärlösning.** Ansätt en lösning av samma typ som högerledet: polynom → polynom, $e^{kx}\to Ae^{kx}$, $\sin/\cos\to A\cos+B\sin$.
+- **$y''=f(x)$:** integrera två gånger. Två villkor bestämmer de två konstanterna (lärarens exempel med bilen och älgen).
+- **Homogena, $y''+ay'+by=0$:** ansatsen $y=Ce^{rx}$ ger den *karakteristiska ekvationen* $r^2+ar+b=0$. Tre fall:
+  - två olika reella rötter: $y=C_1e^{r_1x}+C_2e^{r_2x}$,
+  - dubbelrot: $y=C_1e^{rx}+C_2xe^{rx}$,
+  - komplexa rötter $\alpha\pm i\beta$: $y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$.
 
-**Begynnelsevärden** $y(0)$, $y'(0)$ bestämmer $C_1$ och $C_2$. Lägg till $y_p$ *innan* du sätter in villkoren.`,
-    practice: r`**Vad övningarna tränar (15.37–15.47).** De tre fallen, begynnelsevärden och polynomansatser.
+**Begynnelsevärden** $y(0)$ och $y'(0)$ bestämmer $C_1$ och $C_2$.`,
+    practice: r`**Vad övningarna tränar (15.36–15.47).** Att integrera två gånger, de tre fallen och begynnelsevärden.
 
-**Löst exempel 1.** $y''-y'-6y=0$, $y(0)=0$, $y'(0)=5$. $r^2-r-6=(r-3)(r+2)$, så $y=Ae^{3x}+Be^{-2x}$. Villkoren ger $A+B=0$ och $3A-2B=5$, alltså $A=1$, $B=-1$: $y=e^{3x}-e^{-2x}$.
+**Löst exempel 1.** $y''=6x$, $y(0)=1$, $y'(0)=0$. Integrera: $y'=3x^2+C_1$, och $y'(0)=0$ ger $C_1=0$. Integrera igen: $y=x^3+C_2$, och $y(0)=1$ ger $C_2=1$. Alltså $y=x^3+1$.
 
-**Löst exempel 2.** $y''+y=2x$. $y_h=C_1\cos x+C_2\sin x$. Ansatsen $y_p=ax+b$ ger $ax+b=2x$, så $y_p=2x$ och $y=C_1\cos x+C_2\sin x+2x$.
+**Löst exempel 2.** $y''-y'-6y=0$, $y(0)=0$, $y'(0)=5$. $r^2-r-6=(r-3)(r+2)$, så $y=C_1e^{3x}+C_2e^{-2x}$. Villkoren ger $C_1+C_2=0$ och $3C_1-2C_2=5$, alltså $C_1=1$ och $C_2=-1$: $y=e^{3x}-e^{-2x}$.
 
-**Vanliga fel.** Att glömma $e^{\alpha x}$ vid komplexa rötter. Att sätta in begynnelsevärden i $y_h$ i stället för i hela $y$. Att ansätta bara $Ax$ när högerledet är $2x$ (konstanttermen behövs).`,
+**Vanliga fel.** Att glömma $e^{\alpha x}$ vid komplexa rötter. Att glömma faktorn $x$ vid dubbelrot.`,
   },
   F17: {
-    preview: r`**Vad handlar det om?** Svårare partikulärlösningar.
-- **Resonans:** krockar ansatsen med $y_h$, multiplicera ansatsen med $x$ (vid dubbelrot med $x^2$).
-- **Superposition:** när högerledet är en summa, hitta en $y_p$ per term och addera.
-- **Knep för $e^{kx}\cdot$polynom:** sätt $y=z\,e^{kx}$. Då blir ekvationen för $z$ enkel.
-- **Komplex metod:** $e^{ax}\cos bx=\operatorname{Re}e^{(a+bi)x}$.
+    preview: r`**Vad handlar det om?** Inhomogena DE av ordning 2: $y=y_h+y_p$.
 
-**Varför?** ht24 #8 (6 p) med $\sin2x$ och $\cos2x$ i högerledet, ht25 #8 med ett polynom.`,
-    practice: r`**Vad övningarna tränar (15.48–15.58).** Resonansfall (multiplicera ansatsen med $x$) och trigonometriska högerled.
+**Lathund för ansatsen $y_p$:**
+- högerled som är ett polynom → ett polynom av samma grad,
+- $\sin$ eller $\cos$ → $A\sin+B\cos$,
+- $e^{kx}$ → $Ae^{kx}$,
+- $p(x)e^{kx}$ → $q(x)e^{kx}$.
 
-**Löst exempel.** $y''-4y=e^{2x}$. Rötterna är $\pm2$. Eftersom $e^{2x}$ redan löser den homogena ekvationen har vi resonans. Multiplicera ansatsen med $x$: $y_p=axe^{2x}$. Då är $y_p'=a(1+2x)e^{2x}$ och $y_p''=a(4+4x)e^{2x}$, och insättning ger $a(4+4x-4x)e^{2x}=4ae^{2x}=e^{2x}$, alltså $a=\frac14$:
-$$y_p=\frac x4e^{2x},\qquad y=C_1e^{2x}+C_2e^{-2x}+\frac x4e^{2x}.$$
+**Funkar det inte?** Finns ansatsen redan i $y_h$, testa $y_p=x\cdot(\text{gamla ansatsen})$.
 
-**Trig-högerled.** Ansätt *både* $\cos$ och $\sin$, även om högerledet bara innehåller den ena.
+**Mer.** *Randvärdesproblem* har villkor i två olika punkter. *Superposition*: när högerledet är en summa, ta en $y_p$ per term och addera.
 
-**Vanliga fel.** Att missa resonansen, vilket ger $0=1$ vid identifieringen. Att bara ansätta $A\sin x$.`,
+**Varför?** ht24 #8 (6 p) och ht25 #8.`,
+    practice: r`**Vad övningarna tränar (15.48–15.58).** Ansatser enligt lathunden, krockar med $y_h$ och trigonometriska högerled.
+
+**Löst exempel.** $y''-4y=e^{2x}$. Den karakteristiska ekvationen ger $r=\pm2$, så $y_h=C_1e^{2x}+C_2e^{-2x}$. Ansatsen $Ae^{2x}$ finns redan i $y_h$, så testa $y_p=Axe^{2x}$. Då är $y_p'=A(1+2x)e^{2x}$ och $y_p''=A(4+4x)e^{2x}$, och insättning ger $4Ae^{2x}=e^{2x}$, alltså $A=\frac14$:
+$$y=C_1e^{2x}+C_2e^{-2x}+\frac x4e^{2x}.$$
+
+**Trig-högerled.** Ansätt *både* $\sin$ och $\cos$.
+
+**Vanliga fel.** Att missa krocken med $y_h$, vilket ger $0=1$. Att sätta in begynnelsevärdena i $y_h$ i stället för i hela $y$.`,
   },
   F18: {
     preview: r`**Vad handlar det om?** Att approximera en funktion med ett polynom nära $x=0$. *Maclaurinpolynomet* av ordning $n$ är
